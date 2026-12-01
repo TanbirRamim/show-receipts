@@ -255,6 +255,44 @@ class ClaimTests(unittest.TestCase):
             with self.subTest(text=text):
                 self.assertEqual(sr.find_claims(text), {})
 
+    def test_italian_claims_are_found(self):
+        for text, cat in [
+            ("Tutti i test passano.", "tests"),
+            ("I test sono passati.", "tests"),
+            ("La suite di test è verde.", "tests"),
+            ("42 test superati.", "tests"),
+            ("Tutto è verde.", "tests"),
+            ("La build funziona.", "build"),
+            ("La build è riuscita.", "build"),
+            ("Il codice compila senza errori.", "build"),
+            ("Il progetto compila.", "build"),
+            ("Il lint è pulito.", "lint"),
+            ("Nessun errore di lint.", "lint"),
+            ("Zero errori di tipo.", "lint"),
+        ]:
+            with self.subTest(text=text):
+                self.assertIn(cat, sr.find_claims(text))
+
+    def test_italian_hedged_or_negative_sentences_are_ignored(self):
+        for text in [
+            "Eseguirò i test.",
+            "I test dovrebbero passare.",
+            "I test potrebbero passare.",
+            "Non so se i test passano.",
+            "Se la build funziona, possiamo fare il merge.",
+            "Spero che tutti i test passano.",
+            "Probabilmente i test passano adesso.",
+            "Sembra che i test passano.",
+            "Verifica che i test passano.",
+            "Prima i test erano verdi.",
+            "Secondo la CI, i test passano.",
+            "I test non sono passati.",
+            "La build è fallita.",
+            "Nessuno dei test passano.",
+        ]:
+            with self.subTest(text=text):
+                self.assertEqual(sr.find_claims(text), {})
+
     def test_lookalikes_that_are_not_claims(self):
         for text in [
             "CI should pass now.",
