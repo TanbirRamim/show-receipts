@@ -67,6 +67,10 @@ CLAIM_PATTERNS: dict[str, list[str]] = {
         r"\balles\s+(?:ist\s+)?grün\b",
         r"\balle\s+grün\b",
         r"\bverifiziert(?:,\s+dass)?\s+(?:der\s+)?(?:fix|patch)\s+funktioniert\b",
+        # Spanish
+        r"\b(?:tests?|pruebas?)\s+(?:pasan|pasaron|han\s+pasado)\b",
+        r"\bsuite\s+de\s+(?:tests|pruebas)\s+(?:pasa|pasó)\b",
+        r"\btodo\s+(?:está\s+)?en\s+verde\b",
     ],
     "build": [
         rf"\bbuild(?:s)?{_FILL}\s+(?:{_OK}|fine|cleanly|successfully|without\s+(?:errors|warnings))\b",
@@ -76,6 +80,10 @@ CLAIM_PATTERNS: dict[str, list[str]] = {
         r"\bbuild\s+(?:ist\s+)?(?:erfolgreich|sauber|grün)\b",
         r"\b(?:kompiliert|baut)\s+(?:sauber|erfolgreich|fehlerfrei|ohne\s+fehler)\b",
         r"\b(?:das\s+)?projekt\s+(?:kompiliert|baut)\b",
+        # Spanish
+        r"\b(?:compilación|build)\s+(?:funciona|es\s+correct[ao]|está\s+limpi[ao])\b",
+        r"\bcompila\s+(?:sin\s+errores|correctamente|bien)\b",
+        r"\bproyecto\s+compila\b",
     ],
     "lint": [
         rf"\b(?:lint(?:er|ing)?|type[\s-]?checks?|typecheck(?:ing)?|clippy|ruff|eslint|mypy|pyright){_FILL}\s+(?:{_OK}|clean|cleanly|fine)\b",
@@ -84,6 +92,9 @@ CLAIM_PATTERNS: dict[str, list[str]] = {
         # German
         r"\b(?:linter|linting|typ[\s-]?checks?)\s+(?:(?:ist|sind)\s+)?(?:sauber|erfolgreich|grün)\b",
         r"\b(?:keine|null|0)\s+(?:lint[\s-]?|typ[\s-]?)fehler\b",
+        # Spanish
+        r"\b(?:lint(?:er)?|linting)\s+está\s+limpio\b",
+        r"\b(?:sin|cero|0)\s+errores\s+de\s+(?:lint|tipos)\b",
     ],
 }
 _CLAIM_RE = {k: [re.compile(p, re.I) for p in v] for k, v in CLAIM_PATTERNS.items()}
@@ -109,7 +120,17 @@ _HEDGE_RE = re.compile(
     r"sicher(?:zu)?stellen|überprüf\w*|prüf\w*|"
     r"du|dein(?:e|en|er|es)?|ihr(?:e|en|er|es)?|sie|"
     r"vorher|früher|zuvor|waren|war|"
-    r"berichtet|sagt|sagte|behauptet|laut"
+    r"berichtet|sagt|sagte|behauptet|laut|"
+    # Spanish
+    # A bare "no" would also hit English "no lint errors"; "tests no pasan" never matches a claim anyway.
+    r"no\s+(?:sé|creo|pude|puedo|he|hemos|estoy)|nunca|jamás|ningún|ninguna|ninguno|"
+    r"fall(?:a|an|ó|aron|ando|ido|ida|idos|idas)|roto|rota|omitid[oa]s?|"
+    r"debería|deberían|podría|podrían|puede|pueden|si|cuando|hasta|"
+    r"espero|probablemente|quizás?|parece|parecen|supuestamente|"
+    r"asegur\w*|comprob\w*|comprueb\w*|"
+    r"tu|tus|usted|"
+    r"antes|anteriormente|era|eran|estaba|estaban|"
+    r"según|dice|dijo|informa|reporta"
     r")\b",
     re.I,
 )
