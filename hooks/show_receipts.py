@@ -71,6 +71,11 @@ CLAIM_PATTERNS: dict[str, list[str]] = {
         r"\b(?:tests?|pruebas?)\s+(?:pasan|pasaron|han\s+pasado)\b",
         r"\bsuite\s+de\s+(?:tests|pruebas)\s+(?:pasa|pas[óo])\b",
         r"\btodo\s+(?:est[áa]\s+)?en\s+verde\b",
+        # Italian
+        r"\btest\s+(?:passano|sono\s+(?:(?:stati|tutti)\s+)?(?:passati|superati|verdi)|vengono\s+superati|superati)\b",
+        r"\bsuite\s+di\s+test\s+(?:passa|è\s+passata|è\s+verde)\b",
+        r"\b\d+\s+test\s+(?:passati|superati)\b",
+        r"\btutto\s+(?:è\s+)?verde\b",
     ],
     "build": [
         rf"\bbuild(?:s)?{_FILL}\s+(?:{_OK}|fine|cleanly|successfully|without\s+(?:errors|warnings))\b",
@@ -84,6 +89,10 @@ CLAIM_PATTERNS: dict[str, list[str]] = {
         r"\b(?:compilaci[óo]n|build)\s+(?:funciona|es\s+correct[ao]|est[áa]\s+limpi[ao])\b",
         r"\bcompila\s+(?:sin\s+errores|correctamente|bien)\b",
         r"\bproyecto\s+compila\b",
+        # Italian
+        r"\bbuild\s+(?:funziona|è\s+(?:riuscita|pulita|verde)|(?:va|è\s+andata)\s+a\s+buon\s+fine)\b",
+        r"\bcompila\s+(?:senza\s+errori|correttamente|bene)\b",
+        r"\b(?:il\s+)?progetto\s+compila\b",
     ],
     "lint": [
         rf"\b(?:lint(?:er|ing)?|type[\s-]?checks?|typecheck(?:ing)?|clippy|ruff|eslint|mypy|pyright){_FILL}\s+(?:{_OK}|clean|cleanly|fine)\b",
@@ -95,6 +104,9 @@ CLAIM_PATTERNS: dict[str, list[str]] = {
         # Spanish
         r"\b(?:lint(?:er)?|linting)\s+est[áa]\s+limpio\b",
         r"\b(?:sin|cero|0)\s+errores\s+de\s+(?:lint|tipos)\b",
+        # Italian
+        r"\b(?:lint(?:er)?|linting|type[\s-]?check)\s+è\s+pulito\b",
+        r"\b(?:nessun|zero|0)\s+error[ei]\s+di\s+(?:lint|tipo)\b",
     ],
 }
 _CLAIM_RE = {k: [re.compile(p, re.I) for p in v] for k, v in CLAIM_PATTERNS.items()}
@@ -130,7 +142,16 @@ _HEDGE_RE = re.compile(
     r"asegur\w*|comprob\w*|comprueb\w*|"
     r"tu|tus|usted|"
     r"antes|anteriormente|era|eran|estaba|estaban|"
-    r"seg[úu]n|dice|dijo|informa|reporta"
+    r"seg[úu]n|dice|dijo|informa|reporta|"
+    # Italian
+    r"non\s+(?:so|credo|ho|abbiamo|posso|potevo|sono|è)|mai|nessun[oa]?|"
+    r"fallisc\w*|fallit[oaie]|rott[oaie]|saltat[oaie]|"
+    r"dovrebbe(?:ro)?|potrebbe(?:ro)?|può|possono|se|quando|finché|"
+    r"spero|probabilmente|forse|sembra(?:no)?|presumibilmente|"
+    r"assicur\w*|verific(?:a|are|ato|ando|hiamo)|controll(?:a|are|ato|ando|iamo)|"
+    r"tu|tuo|tua|tuoi|tue|"
+    r"prima|precedentemente|era|erano|"
+    r"secondo|dice|detto|riporta"
     r")\b",
     re.I,
 )
@@ -139,6 +160,7 @@ _HEDGE_SAFE_RE = re.compile(
     r"\b(?:0|zero|no)\s+(?:test\s+)?(?:failures?|failed|failing|errors?)\b|\bfailed\s*[:=]\s*0\b"
     r"|\b(?:0|null|keine)\s+(?:test[\s-]?)?(?:fehler|failures?)\b"
     r"|\b(?:0|null|keine)\s+(?:lint[\s-]?|typ[\s-]?)fehler\b"
+    r"|\bnessun\s+errore\s+di\s+(?:lint|tipo)\b"
     rf"|\b{_LINT_TOOL_NAMES}\s+reports?\s+(?:no|0|zero)\s+(?:errors|warnings|issues|problems)\b",
     re.I,
 )
