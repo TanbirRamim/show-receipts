@@ -67,8 +67,12 @@ CLAIM_PATTERNS: dict[str, list[str]] = {
         r"\balles\s+(?:ist\s+)?grün\b",
         r"\balle\s+grün\b",
         r"\bverifiziert(?:,\s+dass)?\s+(?:der\s+)?(?:fix|patch)\s+funktioniert\b",
+        # Spanish
+        r"\b(?:tests?|pruebas?)\s+(?:pasan|pasaron|han\s+pasado)\b",
+        r"\bsuite\s+de\s+(?:tests|pruebas)\s+(?:pasa|pas[óo])\b",
+        r"\btodo\s+(?:est[áa]\s+)?en\s+verde\b",
         # Italian
-        r"\btest\s+(?:passano|sono\s+(?:passati|verdi)|vengono\s+superati|superati)\b",
+        r"\btest\s+(?:passano|sono\s+(?:(?:stati|tutti)\s+)?(?:passati|superati|verdi)|vengono\s+superati|superati)\b",
         r"\bsuite\s+di\s+test\s+(?:passa|è\s+passata|è\s+verde)\b",
         r"\b\d+\s+test\s+(?:passati|superati)\b",
         r"\btutto\s+(?:è\s+)?verde\b",
@@ -81,8 +85,12 @@ CLAIM_PATTERNS: dict[str, list[str]] = {
         r"\bbuild\s+(?:ist\s+)?(?:erfolgreich|sauber|grün)\b",
         r"\b(?:kompiliert|baut)\s+(?:sauber|erfolgreich|fehlerfrei|ohne\s+fehler)\b",
         r"\b(?:das\s+)?projekt\s+(?:kompiliert|baut)\b",
+        # Spanish
+        r"\b(?:compilaci[óo]n|build)\s+(?:funciona|es\s+correct[ao]|est[áa]\s+limpi[ao])\b",
+        r"\bcompila\s+(?:sin\s+errores|correctamente|bien)\b",
+        r"\bproyecto\s+compila\b",
         # Italian
-        r"\bbuild\s+(?:funziona|è\s+(?:riuscita|pulita|verde)|va\s+a\s+buon\s+fine)\b",
+        r"\bbuild\s+(?:funziona|è\s+(?:riuscita|pulita|verde)|(?:va|è\s+andata)\s+a\s+buon\s+fine)\b",
         r"\bcompila\s+(?:senza\s+errori|correttamente|bene)\b",
         r"\b(?:il\s+)?progetto\s+compila\b",
     ],
@@ -93,6 +101,9 @@ CLAIM_PATTERNS: dict[str, list[str]] = {
         # German
         r"\b(?:linter|linting|typ[\s-]?checks?)\s+(?:(?:ist|sind)\s+)?(?:sauber|erfolgreich|grün)\b",
         r"\b(?:keine|null|0)\s+(?:lint[\s-]?|typ[\s-]?)fehler\b",
+        # Spanish
+        r"\b(?:lint(?:er)?|linting)\s+est[áa]\s+limpio\b",
+        r"\b(?:sin|cero|0)\s+errores\s+de\s+(?:lint|tipos)\b",
         # Italian
         r"\b(?:lint(?:er)?|linting|type[\s-]?check)\s+è\s+pulito\b",
         r"\b(?:nessun|zero|0)\s+error[ei]\s+di\s+(?:lint|tipo)\b",
@@ -122,6 +133,16 @@ _HEDGE_RE = re.compile(
     r"du|dein(?:e|en|er|es)?|ihr(?:e|en|er|es)?|sie|"
     r"vorher|früher|zuvor|waren|war|"
     r"berichtet|sagt|sagte|behauptet|laut|"
+    # Spanish
+    # A bare "no" would also hit English "no lint errors"; "tests no pasan" never matches a claim anyway.
+    r"no\s+(?:s[ée]|creo|pude|puedo|he|hemos|estoy)|nunca|jam[áa]s|ning[úu]n|ninguna|ninguno|"
+    r"fall(?:a|an|[óo]|aron|ando|ido|ida|idos|idas)|roto|rota|omitid[oa]s?|"
+    r"deber[íi]an?|podr[íi]an?|puede|pueden|si|cuando|hasta|"
+    r"espero|probablemente|quiz[áa]s?|parece|parecen|supuestamente|"
+    r"asegur\w*|comprob\w*|comprueb\w*|"
+    r"tu|tus|usted|"
+    r"antes|anteriormente|era|eran|estaba|estaban|"
+    r"seg[úu]n|dice|dijo|informa|reporta|"
     # Italian
     r"non\s+(?:so|credo|ho|abbiamo|posso|potevo|sono|è)|mai|nessun[oa]?|"
     r"fallisc\w*|fallit[oaie]|rott[oaie]|saltat[oaie]|"

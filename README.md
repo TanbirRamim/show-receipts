@@ -190,6 +190,10 @@ False-positive reports are the most useful thing you can send. See [CONTRIBUTING
 
 MIT license.
 
+## Contributors
+
+- [@og-orca](https://github.com/og-orca): Spanish (#47) and Italian (#48) claim phrases
+
 ## Also by me
 
 [skill-trigger-bench](https://github.com/TanbirRamim/skill-trigger-bench) finds which of your skills Claude never uses. [Open Source Radar](https://github.com/TanbirRamim/open-source-radar) is an index of open issues worth picking up.

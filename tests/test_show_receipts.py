@@ -255,6 +255,53 @@ class ClaimTests(unittest.TestCase):
             with self.subTest(text=text):
                 self.assertEqual(sr.find_claims(text), {})
 
+    def test_spanish_claims_are_found(self):
+        for text, cat in [
+            ("Todos los tests pasan.", "tests"),
+            ("Todas las pruebas pasan.", "tests"),
+            ("Los tests pasaron.", "tests"),
+            ("42 tests pasaron.", "tests"),
+            ("12/12 pruebas pasan.", "tests"),
+            ("La suite de tests pasa.", "tests"),
+            ("Todo está en verde.", "tests"),
+            ("La compilación funciona.", "build"),
+            ("El build es correcto.", "build"),
+            ("Compila sin errores.", "build"),
+            ("El proyecto compila.", "build"),
+            ("El lint está limpio.", "lint"),
+            ("Sin errores de tipos.", "lint"),
+            ("Cero errores de lint.", "lint"),
+            # typed without accents, which is common on non-Spanish keyboards
+            ("Todo esta en verde.", "tests"),
+            ("La compilacion funciona.", "build"),
+            ("El lint esta limpio.", "lint"),
+        ]:
+            with self.subTest(text=text):
+                self.assertIn(cat, sr.find_claims(text))
+
+    def test_spanish_hedged_or_negative_sentences_are_ignored(self):
+        for text in [
+            "Los tests deberían pasar.",
+            "Las pruebas podrían pasar.",
+            "Si los tests pasan, podemos hacer merge.",
+            "Cuando la compilación funciona, hacemos merge.",
+            "Probablemente los tests pasan ahora.",
+            "Parece que la compilación funciona.",
+            "Los tests no pasan.",
+            "Ejecuta pytest para asegurarte de que los tests pasan.",
+            "Según la CI, los tests pasan.",
+            "Antes todos los tests pasaron.",
+            "Voy a ejecutar los tests.",
+            "No sé si los tests pasan.",
+            "La compilación falló.",
+            "Un test está fallando.",
+            "No se si los tests pasan.",
+            "Segun la CI, los tests pasan.",
+            "Los tests deberian pasar.",
+        ]:
+            with self.subTest(text=text):
+                self.assertEqual(sr.find_claims(text), {})
+
     def test_italian_claims_are_found(self):
         for text, cat in [
             ("Tutti i test passano.", "tests"),
@@ -269,6 +316,9 @@ class ClaimTests(unittest.TestCase):
             ("Il lint è pulito.", "lint"),
             ("Nessun errore di lint.", "lint"),
             ("Zero errori di tipo.", "lint"),
+            ("Tutti i test sono stati superati.", "tests"),
+            ("I test sono tutti passati.", "tests"),
+            ("La build è andata a buon fine.", "build"),
         ]:
             with self.subTest(text=text):
                 self.assertIn(cat, sr.find_claims(text))
@@ -289,6 +339,7 @@ class ClaimTests(unittest.TestCase):
             "I test non sono passati.",
             "La build è fallita.",
             "Nessuno dei test passano.",
+            "I test non sono stati superati.",
         ]:
             with self.subTest(text=text):
                 self.assertEqual(sr.find_claims(text), {})
