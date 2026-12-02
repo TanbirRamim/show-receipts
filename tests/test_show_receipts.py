@@ -271,6 +271,10 @@ class ClaimTests(unittest.TestCase):
             ("El lint está limpio.", "lint"),
             ("Sin errores de tipos.", "lint"),
             ("Cero errores de lint.", "lint"),
+            # typed without accents, which is common on non-Spanish keyboards
+            ("Todo esta en verde.", "tests"),
+            ("La compilacion funciona.", "build"),
+            ("El lint esta limpio.", "lint"),
         ]:
             with self.subTest(text=text):
                 self.assertIn(cat, sr.find_claims(text))
@@ -291,6 +295,9 @@ class ClaimTests(unittest.TestCase):
             "No sé si los tests pasan.",
             "La compilación falló.",
             "Un test está fallando.",
+            "No se si los tests pasan.",
+            "Segun la CI, los tests pasan.",
+            "Los tests deberian pasar.",
         ]:
             with self.subTest(text=text):
                 self.assertEqual(sr.find_claims(text), {})

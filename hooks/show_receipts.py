@@ -69,8 +69,8 @@ CLAIM_PATTERNS: dict[str, list[str]] = {
         r"\bverifiziert(?:,\s+dass)?\s+(?:der\s+)?(?:fix|patch)\s+funktioniert\b",
         # Spanish
         r"\b(?:tests?|pruebas?)\s+(?:pasan|pasaron|han\s+pasado)\b",
-        r"\bsuite\s+de\s+(?:tests|pruebas)\s+(?:pasa|pasó)\b",
-        r"\btodo\s+(?:está\s+)?en\s+verde\b",
+        r"\bsuite\s+de\s+(?:tests|pruebas)\s+(?:pasa|pas[óo])\b",
+        r"\btodo\s+(?:est[áa]\s+)?en\s+verde\b",
     ],
     "build": [
         rf"\bbuild(?:s)?{_FILL}\s+(?:{_OK}|fine|cleanly|successfully|without\s+(?:errors|warnings))\b",
@@ -81,7 +81,7 @@ CLAIM_PATTERNS: dict[str, list[str]] = {
         r"\b(?:kompiliert|baut)\s+(?:sauber|erfolgreich|fehlerfrei|ohne\s+fehler)\b",
         r"\b(?:das\s+)?projekt\s+(?:kompiliert|baut)\b",
         # Spanish
-        r"\b(?:compilación|build)\s+(?:funciona|es\s+correct[ao]|está\s+limpi[ao])\b",
+        r"\b(?:compilaci[óo]n|build)\s+(?:funciona|es\s+correct[ao]|est[áa]\s+limpi[ao])\b",
         r"\bcompila\s+(?:sin\s+errores|correctamente|bien)\b",
         r"\bproyecto\s+compila\b",
     ],
@@ -93,7 +93,7 @@ CLAIM_PATTERNS: dict[str, list[str]] = {
         r"\b(?:linter|linting|typ[\s-]?checks?)\s+(?:(?:ist|sind)\s+)?(?:sauber|erfolgreich|grün)\b",
         r"\b(?:keine|null|0)\s+(?:lint[\s-]?|typ[\s-]?)fehler\b",
         # Spanish
-        r"\b(?:lint(?:er)?|linting)\s+está\s+limpio\b",
+        r"\b(?:lint(?:er)?|linting)\s+est[áa]\s+limpio\b",
         r"\b(?:sin|cero|0)\s+errores\s+de\s+(?:lint|tipos)\b",
     ],
 }
@@ -123,14 +123,14 @@ _HEDGE_RE = re.compile(
     r"berichtet|sagt|sagte|behauptet|laut|"
     # Spanish
     # A bare "no" would also hit English "no lint errors"; "tests no pasan" never matches a claim anyway.
-    r"no\s+(?:sé|creo|pude|puedo|he|hemos|estoy)|nunca|jamás|ningún|ninguna|ninguno|"
-    r"fall(?:a|an|ó|aron|ando|ido|ida|idos|idas)|roto|rota|omitid[oa]s?|"
-    r"debería|deberían|podría|podrían|puede|pueden|si|cuando|hasta|"
-    r"espero|probablemente|quizás?|parece|parecen|supuestamente|"
+    r"no\s+(?:s[ée]|creo|pude|puedo|he|hemos|estoy)|nunca|jam[áa]s|ning[úu]n|ninguna|ninguno|"
+    r"fall(?:a|an|[óo]|aron|ando|ido|ida|idos|idas)|roto|rota|omitid[oa]s?|"
+    r"deber[íi]an?|podr[íi]an?|puede|pueden|si|cuando|hasta|"
+    r"espero|probablemente|quiz[áa]s?|parece|parecen|supuestamente|"
     r"asegur\w*|comprob\w*|comprueb\w*|"
     r"tu|tus|usted|"
     r"antes|anteriormente|era|eran|estaba|estaban|"
-    r"según|dice|dijo|informa|reporta"
+    r"seg[úu]n|dice|dijo|informa|reporta"
     r")\b",
     re.I,
 )
