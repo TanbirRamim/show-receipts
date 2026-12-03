@@ -344,6 +344,59 @@ class ClaimTests(unittest.TestCase):
             with self.subTest(text=text):
                 self.assertEqual(sr.find_claims(text), {})
 
+    def test_portuguese_claims_are_found(self):
+        for text, cat in [
+            ("Todos os testes passam.", "tests"),
+            ("Os testes passaram.", "tests"),
+            ("42 testes passaram.", "tests"),
+            ("12/12 testes passam.", "tests"),
+            ("A suíte de testes passa.", "tests"),
+            ("Tudo está verde.", "tests"),
+            ("O build funciona.", "build"),
+            ("A compilação funciona.", "build"),
+            ("Compila sem erros.", "build"),
+            ("O projeto compila.", "build"),
+            ("O projecto compila.", "build"),
+            ("O lint está limpo.", "lint"),
+            ("Sem erros de tipo.", "lint"),
+            ("Nenhum erro de lint.", "lint"),
+            ("Zero erros de tipos.", "lint"),
+            # typed without accents
+            ("Tudo esta verde.", "tests"),
+            ("A compilacao funciona.", "build"),
+            ("O lint esta limpo.", "lint"),
+        ]:
+            with self.subTest(text=text):
+                self.assertIn(cat, sr.find_claims(text))
+
+    def test_portuguese_hedged_or_negative_sentences_are_ignored(self):
+        for text in [
+            "Vou rodar os testes.",
+            "Vou executar os testes.",
+            "Os testes deveriam passar.",
+            "Os testes poderiam passar.",
+            "Não sei se os testes passam.",
+            "Se o build funciona, podemos fazer merge.",
+            "Espero que todos os testes passem.",
+            "Provavelmente os testes passam agora.",
+            "Parece que o build funciona.",
+            "Segundo a CI, os testes passam.",
+            "Antes todos os testes passaram.",
+            "Os testes não passaram.",
+            "A build falhou.",
+            "Nenhum dos testes passam.",
+            "Nao sei se os testes passam.",
+            "Os testes nao passaram.",
+            # "not all" / "almost all" is not a pass, with or without accents
+            "Nem todos os testes passam.",
+            "Quase todos os testes passaram.",
+            "Não todos os testes passam.",
+            "Nao todos os testes passam.",
+            "Ainda nem todos os testes passaram.",
+        ]:
+            with self.subTest(text=text):
+                self.assertEqual(sr.find_claims(text), {})
+
     def test_lookalikes_that_are_not_claims(self):
         for text in [
             "CI should pass now.",
