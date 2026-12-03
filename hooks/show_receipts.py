@@ -167,7 +167,7 @@ _HEDGE_RE = re.compile(
     r"prima|precedentemente|era|erano|"
     r"secondo|dice|detto|riporta"
     # Portuguese
-    r"|n[ãa]o\s+(?:sei|acho|penso|pude|posso|consigo|estou)|nunca|jamais|nenhum[a]?|"
+    r"|n[ãa]o\s+(?:sei|acho|penso|pude|posso|consigo|estou|todos|todas)|nem|quase|nunca|jamais|nenhum[a]?|"
     r"falh(?:a|am|ou|aram|ando|ado|ada|ados|adas)|quebrad[oa]s?|ignorad[oa]s?|pulad[oa]s?|"
     r"dever(?:ia|iam)|poder(?:ia|iam)|pode|podem|enquanto|até|"
     r"espero|provavelmente|talvez|parece|parecem|supostamente|"

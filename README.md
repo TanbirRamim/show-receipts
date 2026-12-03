@@ -193,6 +193,7 @@ MIT license.
 ## Contributors
 
 - [@og-orca](https://github.com/og-orca): Spanish (#47) and Italian (#48) claim phrases
+- [@victorvlr](https://github.com/victorvlr): Portuguese claim phrases (#50)
 
 ## Also by me
 

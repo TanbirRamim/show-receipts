@@ -387,6 +387,12 @@ class ClaimTests(unittest.TestCase):
             "Nenhum dos testes passam.",
             "Nao sei se os testes passam.",
             "Os testes nao passaram.",
+            # "not all" / "almost all" is not a pass, with or without accents
+            "Nem todos os testes passam.",
+            "Quase todos os testes passaram.",
+            "Não todos os testes passam.",
+            "Nao todos os testes passam.",
+            "Ainda nem todos os testes passaram.",
         ]:
             with self.subTest(text=text):
                 self.assertEqual(sr.find_claims(text), {})
