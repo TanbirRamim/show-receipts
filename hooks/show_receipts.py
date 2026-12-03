@@ -149,8 +149,8 @@ _HEDGE_RE = re.compile(
     r"berichtet|sagt|sagte|behauptet|laut|"
     # Spanish
     # A bare "no" would also hit English "no lint errors"; "tests no pasan" never matches a claim anyway.
-    r"no\s+(?:s[ée]|creo|pude|puedo|he|hemos|estoy)|nunca|jam[áa]s|ning[úu]n|ninguna|ninguno|"
-    r"fall(?:a|an|[óo]|aron|ando|ido|ida|idos|idas)|roto|rota|omitid[oa]s?|"
+    r"no\s+(?:s[ée]|creo|pude|puedo|he|hemos|estoy|tod[oa]s)|nunca|jam[áa]s|ning[úu]n|ninguna|ninguno|"
+    r"casi|ni|fall(?:a|an|[óo]|aron|ando|ido|ida|idos|idas)|roto|rota|omitid[oa]s?|"
     r"deber[íi]an?|podr[íi]an?|puede|pueden|si|cuando|hasta|"
     r"espero|probablemente|quiz[áa]s?|parece|parecen|supuestamente|"
     r"asegur\w*|comprob\w*|comprueb\w*|"
