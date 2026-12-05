@@ -304,6 +304,11 @@ class ClaimTests(unittest.TestCase):
             "Todavía no todos los tests pasan.",
             "Todavia no todos los tests pasan.",
             "Ni los tests pasan.",
+            "Casi todos los tests pasaron.",
+            "No todas las pruebas pasaron.",
+            "Aún no todos los tests pasan.",
+            "Ni siquiera los tests pasan.",
+            "Casi todas las pruebas pasan.",
         ]:
             with self.subTest(text=text):
                 self.assertEqual(sr.find_claims(text), {})
