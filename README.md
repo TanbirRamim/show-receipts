@@ -194,6 +194,7 @@ MIT license.
 
 - [@og-orca](https://github.com/og-orca): Spanish (#47) and Italian (#48) claim phrases
 - [@victorvlr](https://github.com/victorvlr): Portuguese claim phrases (#50)
+- [@arin30](https://github.com/arin30): Spanish "not all" / "almost all" hedges (#52)
 
 ## Also by me
 
